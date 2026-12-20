@@ -183,8 +183,10 @@ README.md, FORMALIZATION_REPORT.md and formalization.yaml:
 - **Fresh clone:** `lake build --wfail PlanarMapBoundaryLooptrees BoundaryLooptreesSolution`, `lake build BoundaryLooptreesChallenge` in a fresh clone with `lake exe cache get` and the public dependencies: passed (4,867 jobs, no warnings).
 - **Local Comparator:** `python3 -I scripts/local_compare.py` on the candidate, with the renamed modules: passed (statements and reachable constants match, only permitted axioms, leanchecker and NanoDa pass).
 - **Anchors:** every selected name has a declaration line of its own in the Challenge (114 of 114).
-- **CI:** the [workflow](.github/workflows/lean_action_ci.yml): run after the first push (result below once available).
-- **Palomar preflight:** the full mechanical preflight, run by the maintainer after the first push (result below once available). This is the submitter's check,
+- **CI:** the [workflow](.github/workflows/lean_action_ci.yml): passed on commit `fa41fef` on 20 December 2026 ([run 50643528643](https://github.com/igor-kortchemski/boundary-random-planar-maps-looptrees/actions/runs/50643528643)): strict build, Challenge, axioms of the 21 theorems.
+- **Palomar preflight:** the full mechanical preflight, run by the maintainer, passed on commit `fa41fef` on 20 December 2026
+  ([run 50647078684](https://github.com/igor-kortchemski/boundary-random-planar-maps-looptrees/actions/runs/50647078684)): Comparator with the Lean kernel, con-ron and NanoDa accept the Solution; one warning, the
+  Challenge is above the preferred 32 KiB / 300-line review size. Later commits change documentation only. This is the submitter's check,
   distinct from Palomar's own verification of a submitted commit.
 
 Review history. The 21 statements were approved before the proofs by two independent model reviewers, reading each blind and

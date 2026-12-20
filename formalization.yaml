@@ -130,7 +130,10 @@ review:
     replay of the Solution by leanchecker and NanoDa; axioms of the 21 statements. Checks of the
     a pre-release commit (2b8d015) that differs from the first commit of this repository only in
     the documentation, fresh clone with the public dependencies: strict build and local Comparator
-    passed. The statements were audited by agents of several
+    passed. On commit fa41fef (20 December 2026), the CI (strict build, Challenge, axioms of the
+    21 theorems) and the maintainer's full mechanical Palomar preflight (Comparator, con-ron, NanoDa)
+    passed; later commits change documentation only. The preflight is the submitter's check, distinct
+    from Palomar's own verification. The statements were audited by agents of several
     model families, read back blind, approved by two independent model reviewers before the proofs,
     and ratified by the author on 20 December 2026; they have not changed since. The proofs of
     the five main results were re-audited by independent agents, the others only checked by the kernel.

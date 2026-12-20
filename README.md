@@ -5,8 +5,9 @@
 
 The CI badge shows the build of the current `main`: a strict build, the Challenge, and the axioms of the
 21 theorems. The Comparator badge shows the workflow that runs the full preflight of
-[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, started by hand. The results of each check, with the commit it
-covered, are in the [report](FORMALIZATION_REPORT.md#verification).
+[Palomar](https://github.com/PalomarRegistry), a registry of Lean formalizations, started by hand. On commit `fa41fef` (20 December 2026) the CI and the maintainer's full
+mechanical Palomar preflight passed; later commits change documentation only. Each check, with the commit it covered,
+is in the [report](FORMALIZATION_REPORT.md#verification).
 
 This is a Lean 4 and Mathlib formalization of *The boundary of random planar maps via looptrees* by Igor
 Kortchemski and Loïc Richier, *Ann. Fac. Sci. Toulouse Math.* (6) 29 (2020),
