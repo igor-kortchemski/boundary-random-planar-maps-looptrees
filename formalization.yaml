@@ -1,0 +1,246 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: "The boundary of random planar maps via looptrees"
+  description: >-
+    Lean 4 formalization of the 17 numbered results other than the remarks of "The boundary of random
+    planar maps via looptrees" by Igor Kortchemski and Loic Richier (Ann. Fac. Sci. Toulouse Math. (6) 29
+    (2020), no. 2), as 20 statements, with one companion statement. This entry compares the five main
+    results, as six declarations: Theorems 1, 2, 3(i) and 3(ii), and Corollaries 4 and 5. Looptrees are
+    taken on the vertices of the tree (Loop'), which is at Gromov-Hausdorff distance at most the scale
+    from the edge looptree. Theorem 1: for an offspring law mu of mean m < 1 with mu([i, infinity)) =
+    L(i) i^(-beta), L slowly varying and beta > 1, the looptree of a Galton-Watson tree conditioned on at
+    least n vertices, divided by n, converges in distribution for the Gromov-Hausdorff topology to J times
+    the unit circle, where P(J >= x) = ((1 - m)/x)^beta for x >= 1 - m. Theorem 2 (corrected form): for a
+    critical aperiodic mu with mu(0) > 0 and mu(0) + mu(1) < 1, in the Gaussian domain of attraction with
+    norming sequence B_n (the centered sums divided by B_n converge to sqrt 2 times a standard Gaussian),
+    the looptree of the tree conditioned on exactly n vertices, divided by B_n, converges to kappa sqrt 2
+    times the Brownian continuum random tree, with kappa = (sigma^2 + 4 - mu(even))/(2 sigma^2) if the
+    variance sigma^2 is finite, and 1/2 otherwise. Theorem 3: with the same hypotheses, in total
+    variation the trunk of a uniform vertex of the tree conditioned on n vertices, given that its height
+    is floor(t n/B_n) (part (i), the vertex conditioned on its height), or unconditionally (part (ii)), is
+    the size-biased trunk of that height, or of height floor(R n/B_n) with R of density 2x exp(-x^2) on
+    x >= 0. Corollary 4: for a critical weight sequence of a Boltzmann bipartite map that is generic or
+    non-generic with parameter alpha in (3/2, 2), the boundary of a map of Richier's free-perimeter law
+    conditioned on perimeter at least 2k, scaled by 1/(2k), converges to a non-degenerate positive random
+    multiple of the unit circle. Corollary 5: for a subcritical weight sequence, the boundary of a map
+    of perimeter 2k (root face unweighted), scaled by 1/sqrt(2k), converges to a positive constant times
+    the Brownian continuum random tree. The other statements are the paper's intermediate results on
+    random walks with negative drift, spinal decompositions and the scooped-out boundary of a Boltzmann
+    map, several of them in corrected form.
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60F17, 60C05, 05C80, 60G50, 60J80]
+sources:
+  - title: "The boundary of random planar maps via looptrees"
+    authors: [Igor Kortchemski, Loic Richier]
+    id: arXiv:1802.00647v2
+    type: paper
+    location: https://arxiv.org/abs/1802.00647v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Ann. Fac. Sci. Toulouse Math. (6) 29 (2020), no. 2, 391-430, which prints no DOI and numbers the
+      statements by section; the numbers used here are those of arXiv v2. Igor Kortchemski, a coauthor of
+      the paper, directed the formalization. The paper is not redistributed in this repository and is not
+      covered by the code license. The classification is that printed in the paper, whose codes are valid
+      in MSC 2020.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      Lake dependency, v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f: Bienayme-Galton-Watson
+      trees, looptrees and their scaling limits, Skorokhod space, Boltzmann maps with a boundary. The
+      Challenge does not use it, but the proofs do, including through `import all` of some of its modules.
+status:
+  scope: >-
+    The repository proves 21 statements: the 17 numbered results of the paper other than Remarks 6,
+    12 and 20, as 20 statements (Theorem 3 and Lemmas 11 and 15 have two parts), and one companion.
+    This entry compares the five main results, as six declarations, listed in comparator.json and
+    restated in BoundaryLooptreesChallenge.lean with Mathlib imports only. The other 15 statements are
+    proved in the library and not compared. Outside the scope are Remarks 6, 12 and 20. The proofs
+    rely on the library random-trees-lean, a separate public formalization.
+  # The sorries of the Challenge are deliberate and are not counted here.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: PlanarMapBoundaryLooptrees.theorem1
+      file: PlanarMapBoundaryLooptrees/Statements/Theorem1.lean
+      comparator_config: comparator.json
+    - declaration: PlanarMapBoundaryLooptrees.theorem2
+      file: PlanarMapBoundaryLooptrees/Statements/Theorem2.lean
+      comparator_config: comparator.json
+    - declaration: PlanarMapBoundaryLooptrees.theorem3_i
+      file: PlanarMapBoundaryLooptrees/Statements/Theorem3.lean
+      comparator_config: comparator.json
+    - declaration: PlanarMapBoundaryLooptrees.theorem3_ii
+      file: PlanarMapBoundaryLooptrees/Statements/Theorem3.lean
+      comparator_config: comparator.json
+    - declaration: PlanarMapBoundaryLooptrees.corollary4
+      file: PlanarMapBoundaryLooptrees/Statements/Corollary4.lean
+      comparator_config: comparator.json
+    - declaration: PlanarMapBoundaryLooptrees.corollary5
+      file: PlanarMapBoundaryLooptrees/Statements/Corollary5.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI coding agents with a coordinating agent
+      tool_setup: >-
+        Lean 4.35.0 and Mathlib v4.35.0, with Claude, GPT and Kimi models as coding agents and
+        Gemini and GPT models for the reviews of the statements. Statements were drafted, audited
+        against the paper by independent agents, read back by agents that had not seen the paper,
+        approved before the proofs by two independent model reviewers, each blind, with the author's
+        ratification afterwards, and did not change. The kernel checked every proof, and independent agents audited
+        the proofs of the main results.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, self-contained, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement or argument is faulty, record
+        the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the direction of Igor
+    Kortchemski, a coauthor of the paper. Agent audits are not human peer review, and no human
+    line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Four printed statements are corrected, as FORMALIZATION_REPORT.md records: the constant of
+    Theorem 2, and so of Proposition 13, Lemma 15(ii) and Lemma 17, is 2c/sigma^2 in the finite
+    variance case, with c the printed constant; Lemma 19 for perimeter at least 2k, and so
+    Corollary 4, hold under Richier's free-perimeter law; the factor in Proposition 10 is
+    phi_(n-h)(Lambda)/phi_n(1); the exponent in a local estimate in the proof of Theorem 3 is -t^2. Two
+    formulas after Lemma 19, the variance of nu and the range of the dilute case, are suspected
+    misprints that no statement encodes. Reading choices: in Theorem 3(i) the vertex is conditioned on
+    its height; the root face is unweighted for the exact perimeter law; the weight classes are in
+    the analytic form of Marckert and Miermont; the Gaussian hypothesis is the attraction condition;
+    looptrees are on the vertices of the tree; Theorems 1 and 18 do not assume aperiodicity; the
+    random variable of Corollary 4 and the constant of Corollary 5 are asserted to exist, not computed.
+    Lean examples (PlanarMapBoundaryLooptrees/Examples/Witnesses.lean) show that the hypotheses of
+    Theorems 2, 3 and Corollaries 4, 5 can be satisfied.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  notes: >-
+    Local checks of 20 December 2026 in the development repository, detailed in
+    FORMALIZATION_REPORT.md: comparison of the Challenge with the Solution, permitted axioms, and
+    replay of the Solution by leanchecker and NanoDa; axioms of the 21 statements. Checks of the
+    a pre-release commit (2b8d015) that differs from the first commit of this repository only in
+    the documentation, fresh clone with the public dependencies: strict build and local Comparator
+    passed. The statements were audited by agents of several
+    model families, read back blind, approved by two independent model reviewers before the proofs,
+    and ratified by the author on 20 December 2026; they have not changed since. The proofs of
+    the five main results were re-audited by independent agents, the others only checked by the kernel.
+alignment:
+  namespace: PlanarMapBoundaryLooptrees
+  statements:
+    - source: 'Theorem 1'
+      lean: PlanarMapBoundaryLooptrees.theorem1
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem1
+      status: proved
+      note: 'Circle limit of the looptree of a subcritical heavy-tailed tree conditioned on at least n vertices; compared'
+    - source: 'Theorem 2'
+      lean: PlanarMapBoundaryLooptrees.theorem2
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem2
+      status: proved
+      note: 'Brownian limit of the looptree, corrected constant; compared'
+    - source: 'Theorem 3(i)'
+      lean: PlanarMapBoundaryLooptrees.theorem3_i
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem3
+      status: proved
+      note: 'Trunk of a uniform vertex at a given height, vertex conditioned on its height; compared'
+    - source: 'Theorem 3(ii)'
+      lean: PlanarMapBoundaryLooptrees.theorem3_ii
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem3
+      status: proved
+      note: 'Trunk of a uniform vertex, Rayleigh height; compared'
+    - source: 'Corollary 4'
+      lean: PlanarMapBoundaryLooptrees.corollary4
+      module: PlanarMapBoundaryLooptrees.Statements.Corollary4
+      status: proved
+      note: 'Boundary of a map of perimeter at least 2k, free-perimeter law; compared'
+    - source: 'Corollary 5'
+      lean: PlanarMapBoundaryLooptrees.corollary5
+      module: PlanarMapBoundaryLooptrees.Statements.Corollary5
+      status: proved
+      note: 'Boundary of a subcritical map of perimeter 2k; compared'
+    - source: 'Theorem 7'
+      lean: PlanarMapBoundaryLooptrees.theorem7
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem7
+      status: proved
+      note: 'Walk with negative drift conditioned to be long, in total variation'
+    - source: 'Lemma 8'
+      lean: PlanarMapBoundaryLooptrees.lemma8
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma8
+      status: proved
+      note: 'The one-big-jump walk is in the good event with probability tending to 1'
+    - source: 'Proposition 9'
+      lean: PlanarMapBoundaryLooptrees.proposition9
+      module: PlanarMapBoundaryLooptrees.Statements.Proposition9
+      status: proved
+      note: 'Scaling limit of the conditioned walk and of its passage time'
+    - source: 'Proposition 10'
+      lean: PlanarMapBoundaryLooptrees.proposition10
+      module: PlanarMapBoundaryLooptrees.Statements.Proposition10
+      status: proved
+      note: 'Size-biasing identity for the trunk, corrected sign'
+    - source: 'Lemma 11(i)'
+      lean: PlanarMapBoundaryLooptrees.lemma11_i
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma11
+      status: proved
+      note: 'Drift of the size-biased spine'
+    - source: 'Lemma 11(ii)'
+      lean: PlanarMapBoundaryLooptrees.lemma11_ii
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma11
+      status: proved
+      note: 'Leaves of the trunk'
+    - source: 'Proposition 13'
+      lean: PlanarMapBoundaryLooptrees.proposition13
+      module: PlanarMapBoundaryLooptrees.Statements.Proposition13
+      status: proved
+      note: 'Joint convergence of contour, height and looptree height, corrected constant'
+    - source: 'Proposition 14'
+      lean: PlanarMapBoundaryLooptrees.proposition14
+      module: PlanarMapBoundaryLooptrees.Statements.Proposition14
+      status: proved
+      note: 'Joint convergence of walk, height and contour'
+    - source: 'Lemma 15(i)'
+      lean: PlanarMapBoundaryLooptrees.lemma15_i
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma15
+      status: proved
+      note: 'Tightness of the looptree height path'
+    - source: 'Lemma 15(ii)'
+      lean: PlanarMapBoundaryLooptrees.lemma15_ii
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma15
+      status: proved
+      note: 'Looptree height against the walk at a uniform vertex, corrected constant'
+    - source: 'Lemma 16'
+      lean: PlanarMapBoundaryLooptrees.lemma16
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma16
+      status: proved
+      note: 'Looptree heights along an ancestral line'
+    - source: 'Lemma 17'
+      lean: PlanarMapBoundaryLooptrees.lemma17
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma17
+      status: proved
+      note: 'Ratio of looptree height to right siblings along the spine, corrected constant'
+    - source: 'Theorem 18'
+      lean: PlanarMapBoundaryLooptrees.theorem18
+      module: PlanarMapBoundaryLooptrees.Statements.Theorem18
+      status: proved
+      note: 'Brownian limit of the contracted looptree, finite variance'
+    - source: 'Lemma 19'
+      lean: PlanarMapBoundaryLooptrees.lemma19
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma19
+      status: proved
+      note: 'The scooped-out boundary of a Boltzmann map is a contracted looptree; free-perimeter law for at least'
+    - source: 'Section 5.2.2'
+      lean: PlanarMapBoundaryLooptrees.exactPerimeterLaw_eq_cond
+      module: PlanarMapBoundaryLooptrees.Statements.Lemma19
+      status: proved
+      note: 'Exact-perimeter law equals the conditioned Boltzmann law when q_k>0; added'
+acknowledgements: >-
+  Lean, Mathlib and random-trees-lean.

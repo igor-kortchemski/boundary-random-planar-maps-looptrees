@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "The boundary of random planar maps via looptrees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/boundary-random-planar-maps-looptrees
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - random planar maps
+  - looptrees
+  - Galton-Watson trees
+  - Boltzmann maps
+abstract: >-
+  Lean 4 formalization of "The boundary of random planar maps via looptrees" by
+  Igor Kortchemski and Loïc Richier (Ann. Fac. Sci. Toulouse Math. (6) 29
+  (2020), no. 2). The 17 numbered results other than the remarks are stated and
+  proved, as 20 statements, with one companion statement and the corrections that
+  the report records. The main results are the scaling limit of the looptree of a
+  large conditioned Galton-Watson tree, a circle in the subcritical heavy-tailed
+  case (Theorem 1) and a Brownian continuum random tree in the critical Gaussian
+  case (Theorem 2), the spinal decomposition (Theorem 3), and the limits of the
+  boundary of a large face of a Boltzmann planar map (Corollaries 4 and 5). The
+  proofs use only the axioms propext, Classical.choice and Quot.sound. Produced
+  with AI assistance; the Lean kernel checks the proofs.
+preferred-citation:
+  type: article
+  title: "The boundary of random planar maps via looptrees"
+  authors:
+    - family-names: Kortchemski
+      given-names: Igor
+    - family-names: Richier
+      given-names: Loïc
+  journal: "Annales de la Faculté des sciences de Toulouse. Mathématiques"
+  volume: 29
+  issue: "2"
+  year: 2020
+  start: 391
+  end: 430
+  url: https://arxiv.org/abs/1802.00647
