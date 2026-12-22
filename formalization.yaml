@@ -16,12 +16,16 @@ project:
     norming sequence B_n (the centered sums divided by B_n converge to sqrt 2 times a standard Gaussian),
     the looptree of the tree conditioned on exactly n vertices, divided by B_n, converges to kappa sqrt 2
     times the Brownian continuum random tree, with kappa = (sigma^2 + 4 - mu(even))/(2 sigma^2) if the
-    variance sigma^2 is finite, and 1/2 otherwise. Theorem 3: with the same hypotheses, in total
-    variation the trunk of a uniform vertex of the tree conditioned on n vertices, given that its height
-    is floor(t n/B_n) (part (i), the vertex conditioned on its height), or unconditionally (part (ii)), is
-    the size-biased trunk of that height, or of height floor(R n/B_n) with R of density 2x exp(-x^2) on
-    x >= 0. Corollary 4: for a critical weight sequence of a Boltzmann bipartite map that is generic or
-    non-generic with parameter alpha in (3/2, 2), the boundary of a map of Richier's free-perimeter law
+    variance sigma^2 is finite, and 1/2 otherwise. In Theorem 3, under the same hypotheses, both
+    comparisons concern the laws of trunks as plane trees after forgetting the terminal vertex mark.
+    In part (i), for fixed t > 0, the total variation distance between the trunk law of a uniform
+    vertex of the tree conditioned on n vertices, further conditioned on the vertex having height
+    floor(t n/B_n), and the size-biased trunk law at that height tends to zero as n tends to infinity.
+    In part (ii), the distance between the trunk law of a uniform vertex of the size-conditioned tree
+    and the mixture of size-biased trunk laws at heights floor(R n/B_n) tends to zero as n tends to
+    infinity, where R has density 2x exp(-x^2) on x >= 0. Corollary 4: for a critical weight sequence
+    of a Boltzmann bipartite map that is generic or non-generic with parameter alpha in (3/2, 2),
+    the boundary of a map of Richier's free-perimeter law
     conditioned on perimeter at least 2k, scaled by 1/(2k), converges to a non-degenerate positive random
     multiple of the unit circle. Corollary 5: for a subcritical weight sequence, the boundary of a map
     of perimeter 2k (root face unweighted), scaled by 1/sqrt(2k), converges to a positive constant times

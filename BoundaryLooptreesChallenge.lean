@@ -747,9 +747,10 @@ noncomputable def rayleighTrunkLaw (μ : PMF ℕ) (hc : BGW.StableTrees.IsCritic
 end PlanarMapBoundaryLooptrees
 namespace PlanarMapBoundaryLooptrees
 open BGW BGW.StableTrees
-/-- Theorem 3 (i) (`thm:trunk2`). For `t > 0` and `h = ⌊t n / B n⌋`, the trunk (ancestral line with
-the siblings along it) of a uniform vertex of the conditioned tree `T_n`, conditioned on having
-height `h`, is close in total variation to the trunk of height `h` of the size-biased tree.
+/-- Theorem 3 (i) (`thm:trunk2`). For fixed `t > 0` and `h = ⌊t n / B n⌋`, the total variation
+distance between the trunk law of a uniform vertex of `T_n` conditioned to have height `h` and the
+size-biased trunk law at height `h` tends to zero as `n` tends to infinity. Both laws are on the
+underlying plane trees after forgetting the terminal vertex mark.
 Reading: the paper's vertex of `T_n` at height `h` is the uniform vertex conditioned on its height,
 as in the paper's proof (the tree-first reading is undefined when level `h` is empty). Mathlib's
 `tvDist` is twice the paper's `d_TV`, hence `/ 2`. -/
@@ -759,8 +760,10 @@ theorem theorem3_i (μ : PMF ℕ) (_hμ : OffspringAssumptions μ) (hc : IsCriti
       tvDist (conditionalTrunkLaw μ n (spineHeight B n t))
         (sizeBiasedTrunkLaw μ hc (spineHeight B n t)) / 2) atTop (𝓝 0) := by
   sorry -- statement
-/-- Theorem 3 (ii) (`thm:trunk2`). The trunk of a uniform vertex of `T_n` is TV-close to the mixture
-of size-biased trunks of height `⌊R n / B n⌋`, `R` with Rayleigh density `2 x e^{-x²}` on `x ≥ 0`. -/
+/-- Theorem 3 (ii) (`thm:trunk2`). The total variation distance between the trunk law of a uniform
+vertex of the size-conditioned tree `T_n` and the mixture of size-biased trunk laws at heights
+`⌊R n / B n⌋`, where `R` has density `2 x e^{-x²}` on `x ≥ 0`, tends to zero as `n` tends to
+infinity. Both laws are on the underlying plane trees after forgetting the terminal vertex mark. -/
 theorem theorem3_ii (μ : PMF ℕ) (_hμ : OffspringAssumptions μ) (hc : IsCritical μ)
     (B : ℕ → ℝ) (_hB : GaussianNorming μ B) :
     Tendsto (fun n => tvDist (uniformTrunkLaw μ n) (rayleighTrunkLaw μ hc B n) / 2) atTop (𝓝 0) := by
